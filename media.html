@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VTuber Fanpage - Media</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="brand">
+                <img src="images/logo/lounge-logo.png" alt="Logo VTuber Lounge">
+                VTUBER <span>FANPAGE</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="group.html">Group</a>
+                <a href="members.html">Members</a>
+                <a href="schedule.html">Schedule</a>
+                <a href="fanart.html">Fanart</a>
+                <a href="media.html">Media</a>
+            </nav>
+
+            <button class="nav-toggle" aria-label="Buka menu navigasi">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ===== PAGE HEADER ===== -->
+    <section class="page-header">
+        <div class="container">
+            <h1>VTuber Media</h1>
+            <p>Kumpulan video, clip, dan highlight dari berbagai VTuber.</p>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+
+            <!-- Filter berdasarkan kategori -->
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="Freetalk">Freetalk</button>
+                <button class="filter-btn" data-filter="gaming">Gaming</button>
+                <button class="filter-btn" data-filter="karaoke">Karaoke</button>
+                <button class="filter-btn" data-filter="Cover">Cover</button>
+                <button class="filter-btn" data-filter="funny">Funny Moments</button>
+                <button class="filter-btn" data-filter="highlight">Highlights</button>
+            </div>
+
+            <div class="grid grid-3">
+
+                <div id="media-cover" class="card" data-category="Cover">
+                    <a href="https://youtu.be/watch?v=e_aQX7S3Feo" target="_blank">
+                    <img class="media-thumb"
+                    src="https://img.youtube.com/vi/e_aQX7S3Feo/hqdefault.jpg"
+                    alt="Thumbnail Cover Highlight">
+                    </a>
+                    <div class="card-body">
+                        <span class="card-tag">Cover Song</span>
+                        <h3>Cover Highlight</h3>
+                        <p class="card-desc">Dengarkan suara merdu dari Tana Nona dan Eray Ryuki di cover Rerwrite the stars.</p>
+                    </div>
+                </div>
+
+                <div id="media-gaming" class="card" data-category="gaming">
+                    <a href="https://www.youtube.com/watch?v=-r1ibePDYq8" target="_blank">
+                    <img class="media-thumb"
+                    src="https://img.youtube.com/vi/-r1ibePDYq8/hqdefault.jpg"
+                    alt="Thumbnail Gaming Highlight">
+                    </a>
+                    <div class="card-body">
+                        <span class="card-tag">Gaming</span>
+                        <h3>Gaming Highlight</h3>
+                        <p class="card-desc">Momen seru saat sesi gaming bersama penonton.</p>
+                    </div>
+                </div>
+
+                <div id="media-freetalk" class="card" data-category="Freetalk">
+                    <a href="https://www.youtube.com/watch?v=uE3xXag_slM" target="_blank">
+                    <img class="media-thumb"
+                    src="https://img.youtube.com/vi/uE3xXag_slM/hqdefault.jpg"
+                    alt="Thumbnail Freetalk Highlight">
+                    </a>
+                    <div class="card-body">
+                        <span class="card-tag">Freetalk&Donothon Reading</span>
+                        <h3>Freetalk Highlight</h3>
+                        <p class="card-desc">Sesi ngobrol santai dengan zeta dan membaca donasi dari penonton.</p>
+                    </div>
+                </div>
+
+            
+                <div id="media-clip-holoh3ro" class="card" data-category="highlight">
+                    <video controls preload="metadata" src="images/media/Clip HoloH3ro.mp4">
+                        Browser kamu tidak mendukung pemutar video.
+                    </video>
+                    <div class="card-body">
+                        <span class="card-tag">Highlight</span>
+                        <h3>Gaming Stream HoloH3ro</h3>
+                        <p class="card-desc">stream game yang sangat random daan banyak kelucuan hadir dalam clip ini</p>
+                    </div>
+                </div>
+ 
+            </div>
+            <p class="note-box" style="margin-top:24px;">
+                Video/clip di atas hanya ditampilkan sebagai thumbnail contoh
+                untuk keperluan pembelajaran. Tidak ada fitur upload video oleh
+                pengguna pada halaman ini.
+            </p>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <p>&copy; <span id="year"></span> <strong>VTuber Fanpage</strong></p>
+            <p>A fan-made information portal for virtual entertainment. Bukan website resmi dari agensi atau talent manapun.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

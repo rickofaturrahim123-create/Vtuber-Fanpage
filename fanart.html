@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VTuber Fanpage - Fanart</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="brand">
+                <img src="images/logo/lounge-logo.png" alt="Logo VTuber Lounge">
+                VTUBER <span>FANPAGE</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="group.html">Group</a>
+                <a href="members.html">Members</a>
+                <a href="schedule.html">Schedule</a>
+                <a href="fanart.html">Fanart</a>
+                <a href="media.html">Media</a>
+            </nav>
+
+            <button class="nav-toggle" aria-label="Buka menu navigasi">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ===== PAGE HEADER ===== -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Fanart Gallery</h1>
+            <p>Klik salah satu gambar untuk melihat tampilan yang lebih besar.</p>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+
+            <div class="grid grid-3">
+
+                <div id="fanart-eray" class="card gallery-item"
+                     data-title="Eray Santai"
+                     data-artist="Artist: @kcgplg_"
+                     data-character="Character: Eray Ryuki">
+                    <img src="images/fanart/ArtEray.jpeg" alt="Fanart Eray">
+                    <div class="gallery-caption">
+                        <h3>Fanart Eray</h3>
+                        <p>by @kcgplg_ &middot; Eray Ryuki</p>
+                    </div>
+                </div>
+
+                <div id="fanart-kobo" class="card gallery-item"
+                     data-title="Kobo Dibawah Hujan"
+                     data-artist="Artist: @QUASARCAKE"
+                     data-character="Character: Kobo Kanaeru">
+                    <img src="images/fanart/ArtKobo.jpeg" alt="Fanart Kobo">
+                    <div class="gallery-caption">
+                        <h3>Fanart Kobo</h3>
+                        <p>by @QUASARCAKE &middot; Kobo Kanaeru</p>
+                    </div>
+                </div>
+
+                <div id="fanart-rimu" class="card gallery-item"
+                     data-title="Pinku Rimu Birthday"
+                     data-artist="Artist: @yuyuu_yooo"
+                     data-character="Character: Pinku Rimu">
+                    <img src="images/fanart/ArtRimu.jpeg" alt="Fanart Rimu">
+                    <div class="gallery-caption">
+                        <h3>Fanart Birthday Rimu</h3>
+                        <p>by @yuyuu_yooo &middot; Pinku Rimu</p>
+                    </div>
+                </div>
+
+                <div id="fanart-juna" class="card gallery-item"
+                     data-title="Arjuna Smile"
+                     data-artist="Artist: @_zzsuya"
+                     data-character="Character: Arjuna Arkana">
+                    <img src="images/fanart/ArtJuna.jpeg" alt="Fanart Arjuna">
+                    <div class="gallery-caption">
+                        <h3>Arjuna Senyum</h3>
+                        <p>by @_zzsuya &middot; Arjuna Arkana</p>
+                    </div>
+                </div>
+
+                <div id="fanart-aya" class="card gallery-item"
+                     data-title="Aya Anggun"
+                     data-artist="Artist: @8Y_LYN_01"
+                     data-character="Character: Aya Aulia">
+                    <img src="images/fanart/ArtAya.jpeg" alt="Fanart Aya">
+                    <div class="gallery-caption">
+                        <h3>Fanart Aya</h3>
+                        <p>by @8Y_LYN_01 &middot; Aya Aulia</p>
+                    </div>
+                </div>
+
+                <div id="fanart-rex" class="card gallery-item"
+                     data-title="Rex Singing"
+                     data-artist="Artist: @kejulumerz"
+                     data-character="Character: Rex Arcadia">
+                    <img src="images/fanart/ArtRex.jpeg" alt="Fanart Rex">
+                    <div class="gallery-caption">
+                        <h3>Rex Singing</h3>
+                        <p>by @kejulumerz &middot; Rex Arcadia</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <p class="note-box" style="margin-top:24px;">
+                Seluruh fanart ditampilkan sebagai konten statis/contoh untuk
+                keperluan pembelajaran dan tidak mendukung fitur upload oleh
+                pengguna.
+            </p>
+        </div>
+    </section>
+
+    <!-- ===== MODAL / LIGHTBOX FANART ===== -->
+    <div id="fanartModal" class="modal-overlay is-hidden">
+        <div class="modal-box">
+            <img class="modal-img" src="" alt="">
+            <div class="modal-info">
+                <button class="modal-close" type="button" aria-label="Tutup">&times;</button>
+                <h3 class="modal-title"></h3>
+                <p class="modal-artist"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <p>&copy; <span id="year"></span> <strong>VTuber Fanpage</strong></p>
+            <p>A fan-made information portal for virtual entertainment. Bukan website resmi dari agensi atau talent manapun.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

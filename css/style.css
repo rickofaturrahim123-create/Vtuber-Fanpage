@@ -1,0 +1,774 @@
+/* =========================================================
+   VTUBER LOUNGE - style.css
+   File CSS utama, dipakai oleh semua halaman supaya
+   tampilannya konsisten. Dibagi jadi beberapa bagian:
+   1. Variabel & reset dasar
+   2. Navbar
+   3. Hero / banner
+   4. Section & layout umum (grid, card)
+   5. Komponen khusus (filter, modal, table jadwal)
+   6. Footer
+   7. Responsive (media query)
+   ========================================================= */
+
+/* ---------- 1. VARIABEL & RESET DASAR ---------- */
+:root {
+    --color-bg: #121018;          /* hitam agak keunguan */
+    --color-bg-soft: #1b1626;     /* panel / card */
+    --color-purple: #3a1a52;      /* dark purple utama */
+    --color-purple-light: #5a2878;
+    --color-gold: #e6b856;        /* aksen emas */
+    --color-gold-soft: #f0d79a;
+    --color-text: #f1eef7;        /* teks utama (putih keabuan) */
+    --color-text-muted: #b8aec8;  /* teks sekunder */
+    --radius: 10px;
+    --shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    --max-width: 1100px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+}
+
+a {
+    color: var(--color-gold);
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-title {
+    font-size: 1.6rem;
+    color: var(--color-gold);
+    margin-bottom: 6px;
+}
+
+.section-subtitle {
+    color: var(--color-text-muted);
+    margin-bottom: 24px;
+}
+
+section {
+    padding: 50px 0;
+}
+
+/* garis pemisah halus antar section */
+section + section {
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ---------- 2. NAVBAR ---------- */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, #1a1424, #140f1d);
+    border-bottom: 1px solid rgba(230, 184, 86, 0.25);
+}
+
+.navbar .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: var(--color-text);
+    letter-spacing: 0.5px;
+}
+
+.brand img {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 2px solid var(--color-gold);
+}
+
+.brand span {
+    color: var(--color-gold);
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+}
+
+.nav-links a {
+    color: var(--color-text);
+    font-size: 0.95rem;
+    padding: 6px 2px;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.2s, color 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--color-gold);
+}
+
+/* halaman aktif ditandai lewat class "active" (diatur oleh JS) */
+.nav-links a.active {
+    color: var(--color-gold);
+    border-bottom-color: var(--color-gold);
+}
+
+/* tombol hamburger, default disembunyikan di desktop */
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+}
+
+.nav-toggle span {
+    width: 26px;
+    height: 2px;
+    background: var(--color-gold);
+    display: block;
+}
+
+/* ---------- 3. HERO / BANNER ---------- */
+.hero {
+    background:
+        radial-gradient(circle at 20% 20%, rgba(90, 40, 120, 0.55), transparent 60%),
+        radial-gradient(circle at 80% 0%, rgba(230, 184, 86, 0.12), transparent 50%),
+        linear-gradient(160deg, #1a1424 0%, #140f1d 60%, #0f0c16 100%);
+    padding: 90px 0 70px;
+    text-align: center;
+    border-bottom: 1px solid rgba(230, 184, 86, 0.2);
+}
+
+.hero h1 {
+    font-size: 2.4rem;
+    color: var(--color-text);
+    margin-bottom: 14px;
+}
+
+.hero h1 span {
+    color: var(--color-gold);
+}
+
+.hero p {
+    color: var(--color-text-muted);
+    max-width: 560px;
+    margin: 0 auto 26px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 26px;
+    border-radius: 999px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    border: 2px solid var(--color-gold);
+    transition: transform 0.15s, background 0.2s;
+}
+
+.btn-primary {
+    background: var(--color-gold);
+    color: #201405;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    background: var(--color-gold-soft);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--color-gold);
+}
+
+.btn-outline:hover {
+    background: rgba(230, 184, 86, 0.1);
+}
+
+/* page header kecil untuk halaman selain index (agencies, members, dll) */
+.page-header {
+    background: linear-gradient(160deg, #1a1424, #140f1d);
+    padding: 60px 0 36px;
+    text-align: center;
+    border-bottom: 1px solid rgba(230, 184, 86, 0.2);
+}
+
+.page-header h1 {
+    color: var(--color-text);
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+.page-header p {
+    color: var(--color-text-muted);
+}
+
+/* ---------- 4. LAYOUT UMUM: GRID & CARD ---------- */
+.grid {
+    display: grid;
+    gap: 22px;
+}
+
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+.card {
+    background: var(--color-bg-soft);
+    border: 1px solid rgba(230, 184, 86, 0.15);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s, border-color 0.2s;
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(230, 184, 86, 0.45);
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit:fill;
+}
+.grid-3 .card img{
+    width: 100%;
+    height: 180px;
+    object-fit:cover;
+}
+.card-body {
+    padding: 16px 18px 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-body h3 {
+    color: var(--color-text);
+    margin-bottom: 4px;
+    font-size: 1.05rem;
+}
+
+.card-tag {
+    display: inline-block;
+    align-self: flex-start;
+    background: rgba(230, 184, 86, 0.15);
+    color: var(--color-gold);
+    font-size: 0.72rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.card-desc {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 14px;
+    flex: 1;
+}
+
+.card-footer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+}
+
+.card .btn {
+    margin-top: 10px;
+    text-align: center;
+    padding: 9px 16px;
+    font-size: 0.85rem;
+}
+
+/* ---------- 5. KOMPONEN KHUSUS ---------- */
+
+/* filter bar (dipakai di agencies, members, schedule, media) */
+.filter-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+}
+
+.filter-btn {
+    background: transparent;
+    border: 1px solid rgba(230, 184, 86, 0.35);
+    color: var(--color-text-muted);
+    padding: 8px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.filter-btn:hover {
+    border-color: var(--color-gold);
+    color: var(--color-text);
+}
+
+.filter-btn.active {
+    background: var(--color-gold);
+    color: #201405;
+    border-color: var(--color-gold);
+    font-weight: bold;
+}
+
+/* item yang disembunyikan oleh JS filter */
+.is-hidden {
+    display: none !important;
+}
+
+/* ---------- AUDIO DI CARD MEMBER ---------- */
+.card audio {
+    width: 100%;
+    margin-top: 14px;
+    color-scheme: dark;   /* supaya pemutar audio ikut tema gelap */
+}
+ 
+/* ---------- FORM PILIH OSHI ---------- */
+.oshi-form {
+    max-width: 620px;
+    background: var(--color-bg-soft);
+    border: 1px solid rgba(230, 184, 86, 0.2);
+    border-radius: var(--radius);
+    padding: 24px;
+}
+ 
+.form-group {
+    margin-bottom: 18px;
+    border: none;
+    padding: 0;
+    min-width: 0;
+}
+ 
+/* judul tiap kolom (label dan legend) */
+.form-group > label,
+.form-group > legend {
+    display: block;
+    margin-bottom: 6px;
+    padding: 0;
+    color: var(--color-gold-soft);
+    font-weight: bold;
+    font-size: 0.92rem;
+}
+ 
+/* input teks, dropdown, dan textarea */
+.oshi-form input[type="text"],
+.oshi-form select,
+.oshi-form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    background: var(--color-bg);
+    color: var(--color-text);
+    border: 1px solid rgba(230, 184, 86, 0.35);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+ 
+.oshi-form input[type="text"]:focus,
+.oshi-form select:focus,
+.oshi-form textarea:focus {
+    outline: none;
+    border-color: var(--color-gold);
+}
+ 
+.oshi-form textarea {
+    resize: vertical;
+}
+ 
+/* pilihan radio dan checkbox */
+.oshi-form label.option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    color: var(--color-text);
+    font-weight: normal;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+ 
+.oshi-form input[type="radio"],
+.oshi-form input[type="checkbox"] {
+    accent-color: var(--color-gold);   /* warna centang/titik jadi gold */
+    width: 16px;
+    height: 16px;
+}
+ 
+.form-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+ 
+/* .btn aslinya dibuat untuk link, jadi tombol form perlu sedikit penyesuaian */
+.oshi-form .btn {
+    cursor: pointer;
+    font-family: inherit;
+}
+ 
+.form-error {
+    margin-bottom: 14px;
+    color: #ff8a8a;
+    font-size: 0.9rem;
+}
+ 
+/* kotak hasil setelah tombol Kirim */
+.form-result {
+    max-width: 620px;
+    margin-top: 24px;
+    padding: 20px 24px;
+    background: rgba(90, 40, 120, 0.2);
+    border: 1px solid var(--color-gold);
+    border-radius: var(--radius);
+}
+ 
+.form-result h3 {
+    color: var(--color-gold);
+    margin-bottom: 8px;
+}
+ 
+.form-result p {
+    color: var(--color-text-muted);
+    margin-bottom: 4px;
+}
+ 
+.form-result strong {
+    color: var(--color-gold-soft);
+}
+ 
+.form-note {
+    max-width: 620px;
+    margin-top: 24px;
+}
+
+/* schedule table */
+.schedule-table-wrap {
+    overflow-x: auto;
+}
+
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--color-bg-soft);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.schedule-table th,
+.schedule-table td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 0.92rem;
+}
+
+.schedule-table th {
+    background: var(--color-purple);
+    color: var(--color-gold);
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+}
+
+.schedule-table tr:last-child td {
+    border-bottom: none;
+}
+
+.schedule-day {
+    color: var(--color-gold);
+    font-weight: bold;
+}
+
+.tag-pill {
+    display: inline-block;
+    font-size: 0.72rem;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(90, 40, 120, 0.5);
+    color: var(--color-gold-soft);
+}
+
+/* fanart gallery */
+.gallery-item {
+    cursor: pointer;
+    position: relative;
+}
+
+.gallery-item img {
+    height: 200px;
+}
+
+.gallery-caption {
+    padding: 12px 14px;
+}
+
+.gallery-caption h3 {
+    font-size: 0.98rem;
+    color: var(--color-text);
+}
+
+.gallery-caption p {
+    font-size: 0.82rem;
+    color: var(--color-text-muted);
+    margin-top: 2px;
+}
+
+/* modal / lightbox untuk fanart */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 7, 14, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    z-index: 999;
+}
+
+.modal-overlay.is-hidden {
+    display: none !important;
+}
+
+.modal-box {
+    background: var(--color-bg-soft);
+    border: 1px solid rgba(230, 184, 86, 0.3);
+    border-radius: var(--radius);
+    max-width: 520px;
+    width: 100%;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+
+.modal-box img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+}
+
+.modal-info {
+    padding: 18px 20px;
+    position: relative;
+}
+
+.modal-close {
+    position: absolute;
+    top: -46px;
+    right: 0;
+    background: var(--color-gold);
+    color: #201405;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* media (video/clip) thumbnail play icon */
+.media-thumb {
+    position: relative;
+}
+
+.media-thumb::after {
+    content: "\25B6";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(18, 16, 24, 0.75);
+    color: var(--color-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+}
+
+/* ---------- VIDEO LOKAL DI CARD MEDIA ---------- */
+.card video {
+    width: 100%;
+    height: 180px;          /* sama dengan tinggi gambar thumbnail di card */
+    object-fit: contain;    /* video tidak terpotong, sisa ruang diisi hitam */
+    background: #000;
+    display: block;
+}
+
+/* note / disclaimer box */
+.note-box {
+    background: rgba(90, 40, 120, 0.18);
+    border: 1px solid rgba(230, 184, 86, 0.25);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    color: var(--color-text-muted);
+    font-size: 0.88rem;
+}
+
+/* ---------- 6. FOOTER ---------- */
+footer {
+    background: #0f0c16;
+    border-top: 1px solid rgba(230, 184, 86, 0.2);
+    padding: 34px 0;
+    text-align: center;
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+}
+
+footer strong {
+    color: var(--color-gold);
+}
+
+footer p {
+    margin-top: 6px;
+}
+
+
+/* ---------- 7. RESPONSIVE ---------- */
+@media (max-width: 900px) {
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+    .grid-2,
+    .grid-3,
+    .grid-4 {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-toggle {
+        display: flex;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: #140f1d;
+        flex-direction: column;
+        gap: 0;
+        border-bottom: 1px solid rgba(230, 184, 86, 0.25);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.25s ease;
+    }
+
+    .nav-links.is-open {
+        max-height: 400px;
+    }
+
+    .nav-links a {
+        padding: 14px 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        width: 100%;
+    }
+
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+
+    .filter-bar {
+        gap: 8px;
+    }
+
+    .filter-btn {
+        padding: 7px 14px;
+        font-size: 0.82rem;
+    }
+}
+
+html {
+    scroll-padding-top: 90px;
+}
+ 
+/* ---------- PETA SITUS (SITEMAP) ---------- */
+.sitemap-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+ 
+.sitemap-card {
+    background: var(--color-bg-soft);
+    border: 1px solid rgba(230, 184, 86, 0.15);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    box-shadow: var(--shadow);
+}
+ 
+.sitemap-card h3 {
+    font-size: 1.15rem;
+    margin-bottom: 10px;
+}
+ 
+/* daftar isi halaman: pakai tanda › sebagai penanda */
+.sitemap-card li {
+    position: relative;
+    padding-left: 16px;
+    margin-bottom: 6px;
+    font-size: 0.93rem;
+}
+ 
+.sitemap-card li::before {
+    content: "\203A";
+    position: absolute;
+    left: 0;
+    color: var(--color-gold);
+}
+ 
+.sitemap-card a:hover {
+    color: var(--color-gold-soft);
+    text-decoration: underline;
+}
+ 
+@media (max-width: 900px) {
+    .sitemap-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+ 
+@media (max-width: 640px) {
+    .sitemap-grid {
+        grid-template-columns: 1fr;
+    }
+}

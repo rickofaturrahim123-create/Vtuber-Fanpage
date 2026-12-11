@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VTuber Fanpage - Group</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="brand">
+                <img src="images/logo/lounge-logo.png" alt="Logo VTuber Lounge">
+                VTUBER <span>FANPAGE</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="group.html">Group</a>
+                <a href="members.html">Members</a>
+                <a href="schedule.html">Schedule</a>
+                <a href="fanart.html">Fanart</a>
+                <a href="media.html">Media</a>
+            </nav>
+
+            <button class="nav-toggle" aria-label="Buka menu navigasi">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ===== PAGE HEADER ===== -->
+    <section class="page-header">
+        <div class="container">
+            <h1>VTuber Group</h1>
+            <p>Ayo Kita kenalan dengan beberapa grup VTuber yang populer di komunitas.</p>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+
+            <div class="note-box" style="margin-bottom:28px;">
+                Catatan: informasi grup yang saya sebut di bawah ini ditampilkan sebagai
+                konten umum/fan content untuk keperluan pembelajaran, tugas, dan konsumsi 
+                pribadi saya, bukan merepresentasikan website resmi masing-masing Grup.
+            </div>
+
+            <!-- Filter kategori -->
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="indonesia">Indonesia</button>
+                <button class="filter-btn" data-filter="international">International</button>
+            </div>
+
+            <div class="grid grid-4">
+
+                <div class="card" data-category="international" id="group-holoh3ro">
+                    <img src="images/logo/HoloH3ro.png" alt="Logo HoloH3ro">
+                    <div class="card-body">
+                        <span class="card-tag">International</span>
+                        <h3>HoloH3ro</h3>
+                        <p class="card-desc">Salah satu grup vtuber dari agensi Hololive. 
+                            Saat masih ada cabang Hololive ID yang berbasis di Indonesia, HoloH3ro memulai debutnya sebagai grup vtuber Hololive ID generasi ketiga.
+                            HoloH3ro merupakan grup yang berisikan 3 talent vtuber yang punya keunikan masing-masing, 3 Talent tersebut yaitu Kaela Kovalskia si blacksmith yang suka bermain game, Vestia Zeta  si secret agent yang imut, dan Kobo Kanaeru si bocil yang sangat aktif</p>
+                        <button class="btn btn-outline" type="button">View Members</button>
+                    </div>
+                </div>
+
+                <div class="card" data-category="indonesia" id="group-versa">
+                    <img src="images/logo/Versa.png" alt="Logo Versa">
+                    <div class="card-body">
+                        <span class="card-tag">Indonesia</span>
+                        <h3>VERSA</h3>
+                        <p class="card-desc">Grup vtuber boyband yang ingin memberikan senyuman melalui nyanyian mereka,
+                            Versa sendiri berisikan 5 talent yang punya keunikannya masing masing yaitu Eray Ryuki si purple boy yang selalu menemani kalian sekaligus memberikan kehangatan,
+                            SouRizu dengan suara yang sangat jepang sekali, 
+                            Alarich Alberich si manusia setengah kucing yang paling adik,
+                            Ryoutaa si jamet pink yang paling tidak bisa diatur,
+                            dan terakhir Agata Seven seorang manusia yang bereinkarnasi menjadi hunter. 
+                        </p>
+                        <button class="btn btn-outline" type="button">View Members</button>
+                    </div>
+                </div>
+
+                <div class="card" data-category="international" id="group-holoro">
+                    <img src="images/logo/Holoro.png" alt="Logo Holoro">
+                    <div class="card-body">
+                        <span class="card-tag">International</span>
+                        <h3>Holoro</h3>
+                        <p class="card-desc">Salah satu grup vtuber dari agensi Hololive. 
+                            Saat masih ada cabang Hololive ID yang berbasis di Indonesia, Holoro memulai debutnya sebagai grup vtuber Hololive ID generasi kedua.
+                            Holoro adalah grup vtuber yang beranggotakan 3 talent yang sangat unik yaitu Kureiji Ollie yang seorang perempuan yang mati dan menjadi zombie,
+                            Anya Melfissa adalah sebuah keris yang berubah menjadi manusia,
+                            dan Pavolia Reine .</p>
+                        <button class="btn btn-outline" type="button">View Members</button>
+                    </div>
+                </div>
+
+                <div class="card" data-category="indonesia" id="group-eos">
+                    <img src="images/logo/EOS.png" alt="Logo EOS">
+                    <div class="card-body">
+                        <span class="card-tag">Indonesia</span>
+                        <h3>Eon Of Stars</h3>
+                        <p class="card-desc">Grup vtuber laki-laki yang sangat ramai dibicarakan di komunitas perempuan karena karisma dan ketampanannya.
+                            Eon Of Stars berisikan 3 talent yang tidak kalah tampan yaitu Harris Caine sang pattisier,
+                            Mikazuki Arion sang iblis,
+                            dan Gingitsune Gehenna sang doctor.</p>
+                        <button class="btn btn-outline" type="button">View Members</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <p>&copy; <span id="year"></span> <strong>VTuber Fanpage</strong></p>
+            <p>A fan-made information portal for virtual entertainment. Bukan website resmi dari agensi atau talent manapun.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

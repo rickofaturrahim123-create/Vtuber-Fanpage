@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VTuber Fanpage - Members</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+ 
+    <!-- ===== NAVBAR ===== -->
+    <header class="navbar">
+        <div class="container">
+            <a href="index.html" class="brand">
+                <img src="images/logo/lounge-logo.png" alt="Logo VTuber Lounge">
+                VTUBER <span>FANPAGE</span>
+            </a>
+ 
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="group.html">Group</a>
+                <a href="members.html">Members</a>
+                <a href="schedule.html">Schedule</a>
+                <a href="fanart.html">Fanart</a>
+                <a href="media.html">Media</a>
+            </nav>
+ 
+            <button class="nav-toggle" aria-label="Buka menu navigasi">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+ 
+    <!-- ===== PAGE HEADER ===== -->
+    <section class="page-header">
+        <div class="container">
+            <h1>VTuber Members</h1>
+            <p>Beberapa talent VTuber yang akan ditampilkan di Fanpage ini ada dibawah.</p>
+        </div>
+    </section>
+ 
+    <section id="daftar-member">
+        <div class="container">
+ 
+            <!-- Filter kategori berdasarkan bahasa -->
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="indonesian">Indonesian</button>
+                <button class="filter-btn" data-filter="international">International</button>
+            </div>
+ 
+            <div class="grid grid-3">
+ 
+                <div class="card" data-category="international" id="member-zeta">
+                    <img src="images/members/Zeta.jpg" alt="Avatar Vestia Zeta">
+                    <div class="card-body">
+                        <span class="card-tag">International</span>
+                        <h3>Vestia Zeta</h3>
+                        <p class="card-desc">
+                            Agency: Hololive<br>
+                            "Secret agent yang dikenal dengan PON atau ceroboh kalau main game."
+                        </p>
+                        <div class="card-footer-row">
+                            <span>Status: Active</span>
+                        </div>
+                        <audio controls preload="none" src="images/media/Zeta gws.mp3">
+                            Browser kamu tidak mendukung pemutar audio.
+                        </audio>
+                    </div>
+                </div>
+ 
+                <div class="card" data-category="indonesian" id="member-eray">
+                    <img src="images/members/Eray.jpg" alt="Avatar Eray Ryuki">
+                    <div class="card-body">
+                        <span class="card-tag">Indonesian</span>
+                        <h3>Eray Ryuki</h3>
+                        <p class="card-desc">
+                            Group: VERSA<br>
+                            "Dikenal lewat suaranya ketika bernyanyi dan kemampuan mixingnya yang hebat."
+                        </p>
+                        <div class="card-footer-row">
+                            <span>Status: Active</span>
+                        </div>
+                        <audio controls preload="none" src="images/media/Basanka eray.mp3">
+                            Browser kamu tidak mendukung pemutar audio.
+                        </audio>
+                    </div>
+                </div>
+ 
+                <div class="card" data-category="international" id="member-kaela">
+                    <img src="images/members/Kaela.jpg" alt="Avatar Kaela Kovalskia">
+                    <div class="card-body">
+                        <span class="card-tag">International</span>
+                        <h3>Kaela Kovalskia</h3>
+                        <p class="card-desc">
+                            Agency: Hololive<br>
+                            "Sering banget gaming stream dimana dia bahkan bisa stream bermain minecraft selama 10 jam."
+                        </p>
+                        <div class="card-footer-row">
+                            <span>Status: Active</span>
+                        </div>
+                        <audio controls preload="none" src="images/media/Voice pack kaela.mp3">
+                            Browser kamu tidak mendukung pemutar audio.
+                        </audio>
+                    </div>
+                </div>
+ 
+            </div>
+        </div>
+    </section>
+ 
+    <!-- ===== FORM PILIH OSHI ===== -->
+    <section id="oshi-form">
+        <div class="container">
+            <h2 class="section-title">Pilih Oshi Kamu</h2>
+            <p class="section-subtitle">Isi form di bawah ini untuk memilih member favoritmu.</p>
+ 
+            <form id="oshiForm" class="oshi-form">
+ 
+                <!-- Input teks -->
+                <div class="form-group">
+                    <label for="visitorName">Nama kamu</label>
+                    <input type="text" id="visitorName" name="nama" placeholder="Contoh: Budi" maxlength="30">
+                </div>
+ 
+                <!-- Radio button: pilih satu oshi.
+                     Kalau menambah member baru, tambahkan satu baris label di sini. -->
+                <fieldset class="form-group">
+                    <legend>Siapa oshi kamu?</legend>
+                    <label class="option"><input type="radio" name="oshi" value="Vestia Zeta"> Vestia Zeta</label>
+                    <label class="option"><input type="radio" name="oshi" value="Eray Ryuki"> Eray Ryuki</label>
+                    <label class="option"><input type="radio" name="oshi" value="Kaela Kovalskia"> Kaela Kovalskia</label>
+                </fieldset>
+ 
+                <!-- Dropdown -->
+                <div class="form-group">
+                    <label for="reason">Alasan memilih</label>
+                    <select id="reason" name="alasan">
+                        <option value="">-- Pilih alasan --</option>
+                        <option value="Suaranya enak didengar">Suaranya enak didengar</option>
+                        <option value="Gaya streaming-nya seru">Gaya streaming-nya seru</option>
+                        <option value="Kepribadiannya menyenangkan">Kepribadiannya menyenangkan</option>
+                        <option value="Konten gaming-nya keren">Konten gaming-nya keren</option>
+                        <option value="Alasan lainnya">Alasan lainnya</option>
+                    </select>
+                </div>
+ 
+                <!-- Checkbox -->
+                <div class="form-group">
+                    <label class="option">
+                        <input type="checkbox" id="wantInfo" name="info">
+                        Saya ingin mendapat info jadwal live oshi saya
+                    </label>
+                </div>
+ 
+                <!-- Textarea -->
+                <div class="form-group">
+                    <label for="message">Pesan untuk oshi (opsional)</label>
+                    <textarea id="message" name="pesan" rows="3" maxlength="150" placeholder="Tulis pesan singkat..."></textarea>
+                </div>
+ 
+                <!-- Pesan kesalahan (muncul kalau form belum lengkap) -->
+                <p id="formError" class="form-error is-hidden"></p>
+ 
+                <div class="form-buttons">
+                    <button type="submit" class="btn btn-primary">Kirim</button>
+                    <button type="reset" class="btn btn-outline">Reset</button>
+                </div>
+            </form>
+ 
+            <!-- Hasil: awalnya disembunyikan, diisi oleh JavaScript setelah tombol Kirim -->
+            <div id="oshiResult" class="form-result is-hidden">
+                <h3>Terima kasih, <span id="resultName"></span>!</h3>
+                <p>Oshi kamu: <strong id="resultOshi"></strong></p>
+                <p>Alasan: <span id="resultReason"></span></p>
+                <p id="resultInfo"></p>
+                <p id="resultMessageLine">Pesan: "<span id="resultMessage"></span>"</p>
+            </div>
+ 
+            <p class="note-box form-note">
+                Data pada form ini hanya ditampilkan kembali di halaman dan tidak
+                disimpan ke mana pun (tidak ada database maupun server).
+            </p>
+         </div>
+    </section>
+ 
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <p>&copy; <span id="year"></span> <strong>VTuber Fanpage</strong></p>
+            <p>A fan-made information portal for virtual entertainment. Bukan website resmi dari agensi atau talent manapun.</p>
+        </div>
+    </footer>
+ 
+    <script src="js/script.js"></script>
+</body>
+</html>
